@@ -1,0 +1,180 @@
+[
+  {
+    "name": "01_Mirjalili_2015_MFO_Original",
+    "doi": "10.1016/j.knosys.2015.07.006",
+    "cited_by": 4939,
+    "oa_status": "closed",
+    "downloaded": false,
+    "info": "no_oa_pdf",
+    "url": null,
+    "candidates": []
+  },
+  {
+    "name": "02_Shehab_2020_MFO_Variants_Applications_Survey",
+    "doi": "10.1007/s00521-019-04570-6",
+    "cited_by": 343,
+    "oa_status": "closed",
+    "downloaded": false,
+    "info": "no_oa_pdf",
+    "url": null,
+    "candidates": []
+  },
+  {
+    "name": "03_Sahoo_2023_MFO_Theory_Modifications_Survey",
+    "doi": "10.1007/s11831-022-09801-z",
+    "cited_by": 104,
+    "oa_status": "green",
+    "downloaded": false,
+    "info": "not_pdf (len=21464, head=b'<!doctype html><html')",
+    "url": null,
+    "candidates": [
+      "https://pmc.ncbi.nlm.nih.gov/articles/PMC9422949/pdf/",
+      "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9422949/pdf/"
+    ]
+  },
+  {
+    "name": "04_Zamani_Mirjalili_2024_Critical_Review_MFO",
+    "doi": "10.1007/s11831-023-10037-8",
+    "cited_by": 83,
+    "oa_status": "closed",
+    "downloaded": false,
+    "info": "no_oa_pdf",
+    "url": null,
+    "candidates": []
+  },
+  {
+    "name": "05_Li_2016_Levy_Flight_MFO",
+    "doi": "10.1155/2016/1423930",
+    "cited_by": 137,
+    "oa_status": "hybrid",
+    "downloaded": false,
+    "info": "HTTP Error 403: Forbidden",
+    "url": null,
+    "candidates": [
+      "https://downloads.hindawi.com/journals/mpe/2016/1423930.pdf",
+      "https://onlinelibrary.wiley.com/doi/pdfdirect/10.1155/2016/1423930"
+    ]
+  },
+  {
+    "name": "06_Savsani_Tawhid_2017_NS_MFO_MultiObjective",
+    "doi": "10.1016/j.engappai.2017.04.018",
+    "cited_by": 121,
+    "oa_status": "closed",
+    "downloaded": false,
+    "info": "no_oa_pdf",
+    "url": null,
+    "candidates": []
+  },
+  {
+    "name": "07_Khalilpourazari_2019_Hybrid_WCA_MFO",
+    "doi": "10.1007/s00500-017-2894-y",
+    "cited_by": 219,
+    "oa_status": "closed",
+    "downloaded": false,
+    "info": "no_oa_pdf",
+    "url": null,
+    "candidates": []
+  },
+  {
+    "name": "08_Xu_2019_Enhanced_MFO_Mutation",
+    "doi": "10.1016/j.ins.2019.04.022",
+    "cited_by": 416,
+    "oa_status": "closed",
+    "downloaded": false,
+    "info": "no_oa_pdf",
+    "url": null,
+    "candidates": []
+  },
+  {
+    "name": "09_Pelusi_2020_Improved_MFO_Hybrid_Phase",
+    "doi": "10.1016/j.knosys.2019.105277",
+    "cited_by": 132,
+    "oa_status": "closed",
+    "downloaded": false,
+    "info": "no_oa_pdf",
+    "url": null,
+    "candidates": []
+  },
+  {
+    "name": "10_Allam_2016_Solar_Cell_3Diode_MFO",
+    "doi": "10.1016/j.enconman.2016.06.052",
+    "cited_by": 348,
+    "oa_status": "closed",
+    "downloaded": false,
+    "info": "no_oa_pdf",
+    "url": null,
+    "candidates": []
+  },
+  {
+    "name": "11_Zawbaa_2016_Feature_Selection_MFO",
+    "doi": "10.1109/CEC.2016.7744378",
+    "cited_by": 119,
+    "oa_status": "closed",
+    "downloaded": false,
+    "info": "no_oa_pdf",
+    "url": null,
+    "candidates": []
+  },
+  {
+    "name": "12_Aziz_2017_Multilevel_Thresholding_MFO",
+    "doi": "10.1016/j.eswa.2017.04.023",
+    "cited_by": 579,
+    "oa_status": "closed",
+    "downloaded": false,
+    "info": "no_oa_pdf",
+    "url": null,
+    "candidates": []
+  },
+  {
+    "name": "13_Buch_Trivedi_2017_Optimal_Power_Flow_MFO",
+    "doi": "10.1080/23311916.2017.1286731",
+    "cited_by": 77,
+    "oa_status": "gold",
+    "downloaded": false,
+    "info": "HTTP Error 403: Forbidden",
+    "url": null,
+    "candidates": [
+      "https://www.tandfonline.com/doi/pdf/10.1080/23311916.2017.1286731"
+    ]
+  },
+  {
+    "name": "14_Wang_2017_Chaotic_MFO_KELM_Medical",
+    "doi": "10.1016/j.neucom.2017.04.060",
+    "cited_by": 455,
+    "oa_status": "closed",
+    "downloaded": false,
+    "info": "no_oa_pdf",
+    "url": null,
+    "candidates": []
+  },
+  {
+    "name": "15_Dhyani_2018_Fuzzy_PID_MFO",
+    "doi": "10.1007/s40998-018-0077-1",
+    "cited_by": 32,
+    "oa_status": "closed",
+    "downloaded": false,
+    "info": "no_oa_pdf",
+    "url": null,
+    "candidates": []
+  },
+  {
+    "name": "16_Mittal_2019_WSN_Clustered_Routing_MFO",
+    "doi": "10.1007/s11277-018-6043-4",
+    "cited_by": 89,
+    "oa_status": "closed",
+    "downloaded": false,
+    "info": "no_oa_pdf",
+    "url": null,
+    "candidates": []
+  },
+  {
+    "name": "17_Kotary_Nanda_2020_WSN_Diffusion_MFO",
+    "doi": "10.1016/j.engappai.2019.103342",
+    "cited_by": 61,
+    "oa_status": "closed",
+    "downloaded": false,
+    "info": "no_oa_pdf",
+    "url": null,
+    "candidates": []
+  }
+]

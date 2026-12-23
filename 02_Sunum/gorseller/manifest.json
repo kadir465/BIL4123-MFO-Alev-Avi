@@ -1,0 +1,75 @@
+{
+  "images": {
+    "eq_complexity.png": {
+      "width_px": 1494,
+      "height_px": 339,
+      "aspect_ratio": 4.4071,
+      "bytes": 26449
+    },
+    "eq_flame_r.png": {
+      "width_px": 1764,
+      "height_px": 408,
+      "aspect_ratio": 4.3235,
+      "bytes": 24281
+    },
+    "eq_init.png": {
+      "width_px": 1644,
+      "height_px": 300,
+      "aspect_ratio": 5.48,
+      "bytes": 22967
+    },
+    "eq_matrices.png": {
+      "width_px": 1770,
+      "height_px": 795,
+      "aspect_ratio": 2.2264,
+      "bytes": 55124
+    },
+    "eq_spiral.png": {
+      "width_px": 1884,
+      "height_px": 369,
+      "aspect_ratio": 5.1057,
+      "bytes": 26426
+    },
+    "fig01_transverse_orientation.png": {
+      "width_px": 2407,
+      "height_px": 1052,
+      "aspect_ratio": 2.288,
+      "bytes": 246728
+    },
+    "fig02_logarithmic_spiral.png": {
+      "width_px": 1814,
+      "height_px": 1289,
+      "aspect_ratio": 1.4073,
+      "bytes": 231039
+    },
+    "fig03_adaptive_flame_and_r.png": {
+      "width_px": 2550,
+      "height_px": 1074,
+      "aspect_ratio": 2.3743,
+      "bytes": 225035
+    },
+    "fig04_mfo_flowchart.png": {
+      "width_px": 2634,
+      "height_px": 1242,
+      "aspect_ratio": 2.1208,
+      "bytes": 286924
+    },
+    "fig05_mfo_2d_simulation.png": {
+      "width_px": 3583,
+      "height_px": 957,
+      "aspect_ratio": 3.744,
+      "bytes": 522403
+    },
+    "fig06_application_map.png": {
+      "width_px": 1518,
+      "height_px": 1161,
+      "aspect_ratio": 1.3075,
+      "bytes": 140040
+    }
+  },
+  "simulation": {
+    "iter_1_best": 9.596403092320209,
+    "iter_40_best": 0.13644987855717972,
+    "iter_150_best": 0.0
+  }
+}

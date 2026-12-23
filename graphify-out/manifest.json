@@ -1,0 +1,50 @@
+{
+  "01_Literatur/01_temel_teori_ve_matematiksel_mantik.md": {
+    "mtime": 1797265181.0266154,
+    "seen": 1797957404.8339744,
+    "ast_hash": "90e4ce4b1dd6c11233de13049d27ab85",
+    "semantic_hash": "90e4ce4b1dd6c11233de13049d27ab85"
+  },
+  "01_Literatur/02_uygulama_alanlari_ve_atifli_calismalar.md": {
+    "mtime": 1797265181.1794982,
+    "seen": 1797957404.8339803,
+    "ast_hash": "35f869e3206a5756311e6250b8b28ab8",
+    "semantic_hash": "35f869e3206a5756311e6250b8b28ab8"
+  },
+  "01_Literatur/03_varyantlar_zayif_yonler_ve_karsilastirma.md": {
+    "mtime": 1797265181.338581,
+    "seen": 1797957404.833983,
+    "ast_hash": "bc7868098bd57498d10d8bea6d8925bf",
+    "semantic_hash": "bc7868098bd57498d10d8bea6d8925bf"
+  },
+  "01_Literatur/04_kaynakca_apa_bibtex_ve_arama_rehberi.md": {
+    "mtime": 1797265181.5170524,
+    "seen": 1797957404.8339849,
+    "ast_hash": "e04b3dfa73ca61e20f3b64275aa67cb0",
+    "semantic_hash": "e04b3dfa73ca61e20f3b64275aa67cb0"
+  },
+  "01_Literatur/Makaleler_PDF/01_Khan_2021_Skin_Lesion_Segmentation_and_Multiclass_Cl.pdf": {
+    "mtime": 1797265973.2917056,
+    "seen": 1797957404.8339863,
+    "ast_hash": "9da88e257a438f09c488746632a9a62e",
+    "semantic_hash": "9da88e257a438f09c488746632a9a62e"
+  },
+  "01_Literatur/Makaleler_PDF/02_Nadimi_Shahraki_2021_B_MFO_A_Binary_Moth_Flame_Optimization_for.pdf": {
+    "mtime": 1797265987.091514,
+    "seen": 1797957404.833988,
+    "ast_hash": "a9c43355683a937f8d02b415d73e9253",
+    "semantic_hash": "a9c43355683a937f8d02b415d73e9253"
+  },
+  "01_Literatur/Makaleler_PDF/03_Tumar_2020_Enhanced_Binary_Moth_Flame_Optimization_as.pdf": {
+    "mtime": 1797266010.7844307,
+    "seen": 1797957404.8339894,
+    "ast_hash": "3f0c583a4ec23bdc428f7bba24965d3f",
+    "semantic_hash": "3f0c583a4ec23bdc428f7bba24965d3f"
+  },
+  "01_Literatur/Makaleler_PDF/04_Bharany_2022_Energy_Efficient_Clustering_Protocol_for_F.pdf": {
+    "mtime": 1797266065.3695433,
+    "seen": 1797957404.8339908,
+    "ast_hash": "23263a5b9f9aef33d88a5745d5ebc24c",
+    "semantic_hash": "23263a5b9f9aef33d88a5745d5ebc24c"
+  }
+}

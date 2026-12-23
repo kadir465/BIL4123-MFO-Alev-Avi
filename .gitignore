@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+01_Literatur/graphify-out/
+02_Sunum/qa_renders/
+02_Sunum/gslides_batch_result.json
+graphify-out/.graphify_*
+.DS_Store
+Thumbs.db

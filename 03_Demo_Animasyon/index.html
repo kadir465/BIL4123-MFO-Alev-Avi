@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BIL4123 — MFO: Alev Avı (Canlı Matematiksel Simülasyon)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Üst İnce Bar (48px) -->
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">BIL4123</span>
+      <span class="brand-title">MFO: Alev Avı</span>
+    </div>
+
+    <div class="topbar-right">
+      <div class="mode-switch" role="group" aria-label="Çalışma Modu">
+        <button id="btnModeWatch" class="btn btn-mode active" type="button">👁 İzleme</button>
+        <button id="btnModeGame" class="btn btn-mode" type="button">🎮 Yarış Oyunu</button>
+      </div>
+      <button id="btnBioMode" class="btn btn-bio" type="button" title="Ay (Düz Uçuş) ↔ Alev (Spiral Tuzak)">🌙 Ay: Düz Uçuş</button>
+      <button id="btnFullscreen" class="btn" type="button" title="Tam Ekran">⛶ Tam Ekran</button>
+    </div>
+  </header>
+
+  <!-- 3 Sütunlu Yeniden Boyutlandırılabilir Ana Gövde -->
+  <div id="workspace" class="app-body">
+    <aside class="sidebar" aria-label="Kontrol ve Metrikler">
+      <!-- Oynatma, Durum & Harita -->
+      <div class="card">
+        <div class="card-head-row">
+          <div class="card-title">Simülasyon</div>
+          <span id="statusBadge" class="status-badge paused">⏸ DURDURULDU</span>
+        </div>
+
+        <div class="playback-primary">
+          <button id="btnStart" class="btn btn-start" type="button">▶ Başlat</button>
+          <button id="btnPause" class="btn btn-pause" type="button" disabled>⏸ Durdur</button>
+        </div>
+
+        <div class="playback-secondary">
+          <button id="btnStep" class="btn" type="button" title="Tek iterasyon ilerlet">⏭ +1 Adım</button>
+          <button id="btnReset" class="btn" type="button" title="Baştan başlat">↺ Sıfırla</button>
+        </div>
+
+        <div class="map-block">
+          <label class="field-label" for="selFunction">Arama Uzayı (Harita)</label>
+          <select id="selFunction" class="map-select">
+            <option value="rastrigin" selected>Rastrigin (Çok Yerel Tuzak)</option>
+            <option value="ackley">Ackley (Plato + Derin Çukur)</option>
+            <option value="sphere">Sphere (Tek Vadili)</option>
+            <option value="himmelblau">Himmelblau (4 Küresel Min.)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- 4 Temel Parametre -->
+      <div class="card">
+        <div class="card-title">Algoritma Parametreleri</div>
+
+        <div class="slider-block">
+          <div class="field-label"><span>Güve Sayısı (N)</span><span id="valN">30</span></div>
+          <input id="rngN" type="range" min="10" max="60" step="1" value="30" />
+        </div>
+
+        <div class="slider-block">
+          <div class="field-label"><span>Maks. İterasyon (T)</span><span id="valTmax">150</span></div>
+          <input id="rngTmax" type="range" min="50" max="300" step="10" value="150" />
+        </div>
+
+        <div class="slider-block">
+          <div class="field-label"><span>Spiral Sabiti (b)</span><span id="valB">1.0</span></div>
+          <input id="rngB" type="range" min="0.2" max="2.5" step="0.1" value="1.0" />
+        </div>
+
+        <div class="slider-block">
+          <div class="field-label"><span>Animasyon Hızı</span><span id="valSpeed">1.0x</span></div>
+          <input id="rngSpeed" type="range" min="0.25" max="3.0" step="0.25" value="1.0" />
+        </div>
+      </div>
+
+      <!-- 2x2 Kompakt KPI -->
+      <div class="card">
+        <div class="card-title">Canlı Metrikler</div>
+        <div class="kpi-grid">
+          <div class="kpi-box">
+            <div class="kpi-label">İterasyon</div>
+            <div class="kpi-value" id="kpiIter">1 / 150</div>
+          </div>
+          <div class="kpi-box gold">
+            <div class="kpi-label">Aktif Alev</div>
+            <div class="kpi-value" id="kpiFlames">30</div>
+          </div>
+          <div class="kpi-box blue">
+            <div class="kpi-label">Sabit r</div>
+            <div class="kpi-value" id="kpiR">−1.00</div>
+          </div>
+          <div class="kpi-box mint">
+            <div class="kpi-label" id="kpiBestLabel">En İyi (OF₁)</div>
+            <div class="kpi-value" id="kpiBest">0.000</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Yakınsama Grafiği -->
+      <div class="card conv-card">
+        <canvas id="canvasConv" aria-label="Canlı Yakınsama Grafiği"></canvas>
+      </div>
+    </aside>
+
+    <!-- Sol/Orta Sürüklenebilir Ayırıcı -->
+    <div id="resizerLeft" class="resizer" role="separator" aria-orientation="vertical" title="Sürükle: Sol paneli genişlet/daralt (Çift tık: sıfırla)"></div>
+
+    <!-- Orta Sahne: 2D Kuşbakışı Isı Haritası -->
+    <main id="stage" class="stage" aria-label="2D Kuşbakışı Sürü Sahnesi">
+      <canvas id="canvasOverview" aria-label="2D Kuşbakışı Isı Haritası"></canvas>
+
+      <!-- Oyun Sonu Overlay -->
+      <div id="resultOverlay" class="result-overlay hidden" role="dialog" aria-modal="true">
+        <div class="result-card">
+          <h2 id="resTitle">Oyun Bitti!</h2>
+          <p id="resReason"></p>
+          <div class="result-stats">
+            <div class="result-stat">
+              <div class="lbl">SENİN EN İYİ SKORUN</div>
+              <div class="val" id="resPlayerScore" style="color: #34d399;">0.000</div>
+            </div>
+            <div class="result-stat">
+              <div class="lbl">MFO EN İYİ (OF₁)</div>
+              <div class="val" id="resMfoScore" style="color: #f97316;">0.000</div>
+            </div>
+          </div>
+          <div class="result-btns">
+            <button id="btnPlayAgain" class="btn btn-start" type="button">↻ Tekrar Oyna</button>
+            <button id="btnBackToWatch" class="btn" type="button">👁 İzleme Modu</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Orta/Sağ Sürüklenebilir Ayırıcı -->
+    <div id="resizerRight" class="resizer" role="separator" aria-orientation="vertical" title="Sürükle: Matematik panelini genişlet/daralt (Çift tık: sıfırla)"></div>
+
+    <!-- Sağ Panel: Sade, Büyük, Yukarı Akan Matematik Günlüğü -->
+    <aside id="mathPanel" class="math-panel" aria-label="Canlı Matematik Akışı"></aside>
+  </div>
+
+  <!-- Offline klasik script sırası (file:// üzerinde sıfır CORS hatası) -->
+  <script src="mfo_engine.js"></script>
+  <script src="view_overview.js"></script>
+  <script src="view_math_panel.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,90 @@
+[
+  {
+    "slide_key": "S4",
+    "file": "C:\\Users\\kadir\\OneDrive\\Masaüstü\\BIL4123_MFO_Projesi\\02_Sunum\\gorseller\\fig01_transverse_orientation.png",
+    "x": 115.18,
+    "y": 68.0,
+    "width": 489.63,
+    "height": 214
+  },
+  {
+    "slide_key": "S6",
+    "file": "C:\\Users\\kadir\\OneDrive\\Masaüstü\\BIL4123_MFO_Projesi\\02_Sunum\\gorseller\\eq_init.png",
+    "x": 38.0,
+    "y": 297.26,
+    "width": 304,
+    "height": 55.47
+  },
+  {
+    "slide_key": "S6",
+    "file": "C:\\Users\\kadir\\OneDrive\\Masaüstü\\BIL4123_MFO_Projesi\\02_Sunum\\gorseller\\eq_matrices.png",
+    "x": 378.0,
+    "y": 109.18,
+    "width": 302,
+    "height": 135.64
+  },
+  {
+    "slide_key": "S7",
+    "file": "C:\\Users\\kadir\\OneDrive\\Masaüstü\\BIL4123_MFO_Projesi\\02_Sunum\\gorseller\\eq_spiral.png",
+    "x": 36.0,
+    "y": 95.25,
+    "width": 314,
+    "height": 61.5
+  },
+  {
+    "slide_key": "S7",
+    "file": "C:\\Users\\kadir\\OneDrive\\Masaüstü\\BIL4123_MFO_Projesi\\02_Sunum\\gorseller\\fig02_logarithmic_spiral.png",
+    "x": 374.0,
+    "y": 108.86,
+    "width": 310,
+    "height": 220.28
+  },
+  {
+    "slide_key": "S8",
+    "file": "C:\\Users\\kadir\\OneDrive\\Masaüstü\\BIL4123_MFO_Projesi\\02_Sunum\\gorseller\\fig03_adaptive_flame_and_r.png",
+    "x": 134.44,
+    "y": 70.0,
+    "width": 451.12,
+    "height": 190
+  },
+  {
+    "slide_key": "S8",
+    "file": "C:\\Users\\kadir\\OneDrive\\Masaüstü\\BIL4123_MFO_Projesi\\02_Sunum\\gorseller\\eq_flame_r.png",
+    "x": 54.0,
+    "y": 282.0,
+    "width": 294.0,
+    "height": 68
+  },
+  {
+    "slide_key": "S9",
+    "file": "C:\\Users\\kadir\\OneDrive\\Masaüstü\\BIL4123_MFO_Projesi\\02_Sunum\\gorseller\\fig04_mfo_flowchart.png",
+    "x": 109.75,
+    "y": 72.0,
+    "width": 500.51,
+    "height": 236
+  },
+  {
+    "slide_key": "S10",
+    "file": "C:\\Users\\kadir\\OneDrive\\Masaüstü\\BIL4123_MFO_Projesi\\02_Sunum\\gorseller\\eq_complexity.png",
+    "x": 446.0,
+    "y": 104.0,
+    "width": 238,
+    "height": 54.0
+  },
+  {
+    "slide_key": "S11",
+    "file": "C:\\Users\\kadir\\OneDrive\\Masaüstü\\BIL4123_MFO_Projesi\\02_Sunum\\gorseller\\fig05_mfo_2d_simulation.png",
+    "x": 26.0,
+    "y": 123.79,
+    "width": 668,
+    "height": 178.42
+  },
+  {
+    "slide_key": "S13",
+    "file": "C:\\Users\\kadir\\OneDrive\\Masaüstü\\BIL4123_MFO_Projesi\\02_Sunum\\gorseller\\fig06_application_map.png",
+    "x": 412.0,
+    "y": 93.22,
+    "width": 274,
+    "height": 209.56
+  }
+]
