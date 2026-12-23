@@ -791,3 +791,385 @@ select.map-select {
   justify-content: center;
   gap: 8px;
 }
+
+/* ── Masaüstü Orta Sahne Canvas Sarmalayıcısı ──────────────────────────────── */
+.stage-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* Mobil bileşenler masaüstünde gizli */
+.mobile-quickbar,
+.mobile-tabs,
+.mobile-latest-math,
+.touch-controls {
+  display: none;
+}
+
+/* ── MOBİL UYUMLU DÜZEN (≤ 960px) ─────────────────────────────────────────── */
+@media (max-width: 960px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    overflow-x: hidden;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .topbar,
+  .mobile-quickbar,
+  .mobile-tabs,
+  .app-body,
+  .stage,
+  .stage-canvas-wrap,
+  .math-panel,
+  .sidebar {
+    width: 100%;
+    max-width: 100vw;
+    min-width: 0;
+  }
+
+  .topbar {
+    height: auto;
+    min-height: 44px;
+    padding: 6px 8px;
+    flex-wrap: wrap;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+
+  .brand {
+    gap: 6px;
+  }
+
+  .brand-title {
+    font-size: 13px;
+  }
+
+  .brand-badge {
+    font-size: 9px;
+    padding: 2px 5px;
+  }
+
+  .topbar-right {
+    gap: 4px;
+    flex-wrap: wrap;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+
+  .btn-mode {
+    padding: 4px 7px;
+    font-size: 10.5px;
+  }
+
+  .btn-bio {
+    padding: 4px 7px;
+    font-size: 10.5px;
+  }
+
+  #btnFullscreen {
+    display: none;
+  }
+
+  /* Mobil Hızlı Oynatma Barı */
+  .mobile-quickbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 5px 8px;
+    background: #0d162a;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .mq-btns {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+
+  .mq-btn {
+    min-width: 34px;
+    min-height: 32px;
+    padding: 4px 8px;
+    font-size: 12.5px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .mq-summary {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--gold);
+    text-align: right;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    min-width: 0;
+  }
+
+  /* Mobil 3 Sekme Barı */
+  .mobile-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    background: #080e1c;
+    border-bottom: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+
+  .mtab-btn {
+    appearance: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 8px 2px;
+    cursor: pointer;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mtab-btn.active {
+    color: #fff;
+    border-bottom-color: var(--flame);
+    background: rgba(249, 115, 22, 0.1);
+  }
+
+  .resizer {
+    display: none;
+  }
+
+  .app-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    height: auto;
+    min-height: 0;
+    overflow: hidden;
+  }
+
+  /* Varsayılan olarak sadece aktif sekme görünür */
+  body.mtab-map .sidebar,
+  body.mtab-map .math-panel {
+    display: none;
+  }
+  body.mtab-map .stage {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+  }
+
+  body.mtab-math .sidebar,
+  body.mtab-math .stage {
+    display: none;
+  }
+  body.mtab-math .math-panel {
+    display: flex;
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+  }
+
+  body.mtab-controls .stage,
+  body.mtab-controls .math-panel {
+    display: none;
+  }
+  body.mtab-controls .sidebar {
+    display: flex;
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: 0;
+    padding: 10px 10px 24px;
+    gap: 10px;
+  }
+
+  /* Harita alanı üstte maksimum kareyi alır */
+  .stage-canvas-wrap {
+    flex: 1 1 auto;
+    min-height: 220px;
+    overflow: hidden;
+  }
+
+  /* Harita altı sade 2 satır matematik özeti */
+  .mobile-latest-math {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    flex-shrink: 0;
+    padding: 8px 10px;
+    background: #0d162a;
+    border-top: 2px solid var(--flame);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    line-height: 1.4;
+    color: #e2e8f0;
+  }
+
+  .mobile-latest-math .mlm-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .mobile-latest-math .mlm-gold { color: var(--gold); font-weight: 800; }
+  .mobile-latest-math .mlm-sky { color: var(--sky); font-weight: 700; }
+  .mobile-latest-math .mlm-mint { color: var(--mint); font-weight: 800; }
+  .mobile-latest-math.hidden { display: none !important; }
+
+  /* Dokunmatik Oyun Kontrolleri (D-Pad + Spiral + Turbo) */
+  .touch-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 8px 10px 12px;
+    background: #0b1222;
+    border-top: 2px solid var(--mint);
+    flex-shrink: 0;
+    touch-action: none;
+  }
+
+  .touch-controls.hidden {
+    display: none !important;
+  }
+
+  .dpad {
+    display: grid;
+    grid-template-columns: repeat(3, 44px);
+    grid-template-rows: repeat(2, 40px);
+    gap: 5px;
+    touch-action: none;
+  }
+
+  .dpad-btn {
+    appearance: none;
+    border: 1px solid #334155;
+    background: #16233d;
+    color: #f8fafc;
+    font-size: 15px;
+    font-weight: 800;
+    border-radius: 9px;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .dpad-btn:active,
+  .dpad-btn.pressed {
+    background: var(--mint);
+    color: #020617;
+    border-color: var(--mint);
+  }
+
+  .d-up { grid-column: 2; grid-row: 1; }
+  .d-left { grid-column: 1; grid-row: 2; }
+  .d-down { grid-column: 2; grid-row: 2; }
+  .d-right { grid-column: 3; grid-row: 2; }
+
+  .action-pad {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 118px;
+    touch-action: none;
+  }
+
+  .touch-action {
+    appearance: none;
+    border: none;
+    border-radius: 10px;
+    padding: 11px 12px;
+    font-size: 12.5px;
+    font-weight: 800;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .touch-action.spiral {
+    background: linear-gradient(135deg, #f97316, #fbbf24);
+    color: #020617;
+  }
+
+  .touch-action.spiral:disabled {
+    background: #1e293b;
+    color: #94a3b8;
+  }
+
+  .touch-action.turbo {
+    background: #1e3a5f;
+    color: #7dd3fc;
+    border: 1px solid #38bdf8;
+    padding: 8px 12px;
+  }
+
+  .touch-action.turbo.pressed {
+    background: #38bdf8;
+    color: #020617;
+  }
+
+  /* Matematik sekmesinde başlık sığsın & kartlar ferah kalsın */
+  .mp-head {
+    padding: 8px 10px;
+  }
+  .mp-head-top {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .mp-title {
+    font-size: 13px;
+  }
+  .mp-head-sub {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .mp-formula-chip {
+    font-size: 11px;
+    padding: 3px 7px;
+  }
+  .math-stream {
+    padding: 10px 10px 18px;
+    gap: 10px;
+  }
+  .math-entry {
+    padding: 10px 11px;
+  }
+  .me-line,
+  .me-spiral-box,
+  .me-result {
+    font-size: 11.5px;
+  }
+  .me-line .lbl {
+    min-width: 68px;
+  }
+
+  /* Ayarlar sekmesinde yakınsama grafiği ferah olsun */
+  .conv-card {
+    min-height: 175px;
+    flex: 0 0 185px;
+  }
+  .slider-block input[type="range"] {
+    height: 22px;
+  }
+}

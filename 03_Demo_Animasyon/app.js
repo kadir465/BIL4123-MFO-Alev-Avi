@@ -77,6 +77,37 @@
   const btnStep = document.getElementById("btnStep");
   const btnReset = document.getElementById("btnReset");
 
+  // Mobil DOM Elemanları
+  const mBtnStart = document.getElementById("mBtnStart");
+  const mBtnPause = document.getElementById("mBtnPause");
+  const mBtnStep = document.getElementById("mBtnStep");
+  const mBtnReset = document.getElementById("mBtnReset");
+  const mSummary = document.getElementById("mSummary");
+  const mobileLatestMath = document.getElementById("mobileLatestMath");
+  const touchControls = document.getElementById("touchControls");
+  const tBtnSpiral = document.getElementById("tBtnSpiral");
+  const tBtnTurbo = document.getElementById("tBtnTurbo");
+  const mtabBtns = Array.from(document.querySelectorAll(".mtab-btn"));
+
+  function setMobileTab(tab) {
+    const t = tab === "math" || tab === "controls" ? tab : "map";
+    document.body.classList.remove("mtab-map", "mtab-math", "mtab-controls");
+    document.body.classList.add(`mtab-${t}`);
+    for (const b of mtabBtns) {
+      b.classList.toggle("active", b.dataset.mtab === t);
+    }
+    if (t === "map") overview.render();
+    if (t === "controls") conv.render();
+    if (t === "math") mathPanel.render(true);
+  }
+  for (const b of mtabBtns) {
+    b.addEventListener("click", (ev) => {
+      ev.currentTarget.blur();
+      setMobileTab(b.dataset.mtab);
+    });
+  }
+  document.body.classList.add("mtab-map");
+
   const rngN = document.getElementById("rngN");
   const rngTmax = document.getElementById("rngTmax");
   const rngB = document.getElementById("rngB");
@@ -130,10 +161,17 @@
       statusBadge.className = "status-badge paused";
     }
 
-    // Ayrı Başlat ve Durdur butonları
+    // Ayrı Başlat ve Durdur butonları (masaüstü + mobil senkron)
     btnStart.disabled = engine.running;
     btnPause.disabled = !engine.running;
     btnStep.disabled = isGame || (engine.iter >= engine.Tmax && engine.bioMode !== "moon");
+    if (mBtnStart) mBtnStart.disabled = engine.running;
+    if (mBtnPause) mBtnPause.disabled = !engine.running;
+    if (mBtnStep) mBtnStep.disabled = btnStep.disabled;
+
+    // Mobil Harita altı: Oyun modunda dokunmatik ped, izlemede mini matematik özeti
+    if (touchControls) touchControls.classList.toggle("hidden", !isGame);
+    if (mobileLatestMath) mobileLatestMath.classList.toggle("hidden", isGame);
 
     kpiBestLabel.textContent = isGame ? "Sen / MFO" : "En İyi (OF₁)";
 
@@ -166,10 +204,37 @@
     const rFormatted = engine.r < 0 ? engine.r.toFixed(2).replace("-", "−") : engine.r.toFixed(2);
     kpiR.textContent = rFormatted;
     const bestVal = engine.flames[0] ? engine.flames[0].fitness : 0;
+    const bestTxt = bestVal < 0.001 ? bestVal.toExponential(2) : bestVal.toFixed(4);
     if (engine.mode === "game") {
       kpiBest.textContent = `${engine.player.bestFitness.toFixed(2)}/${bestVal.toFixed(2)}`;
+      if (mSummary) mSummary.textContent = `SEN:${engine.player.bestFitness.toFixed(1)} · MFO:${bestVal.toFixed(1)}`;
+      if (tBtnSpiral) {
+        const ready = engine.player.spiralCooldown <= 0;
+        tBtnSpiral.disabled = !ready;
+        tBtnSpiral.textContent = ready ? "🔥 SPİRAL" : `⏳ ${engine.player.spiralCooldown.toFixed(1)}s`;
+      }
     } else {
-      kpiBest.textContent = bestVal < 0.001 ? bestVal.toExponential(2) : bestVal.toFixed(4);
+      kpiBest.textContent = bestTxt;
+      if (mSummary) {
+        const fTxt = engine.bioMode === "moon" ? "Ay" : `🔥${engine.flameNo}`;
+        mSummary.textContent = `${engine.iter}/${engine.Tmax} · ${fTxt} · ${bestVal < 0.001 ? bestVal.toExponential(1) : bestVal.toFixed(2)}`;
+      }
+      if (mobileLatestMath) {
+        const m = engine.moths[engine.selectedMothIdx] || engine.moths[0];
+        if (engine.bioMode === "moon") {
+          mobileLatestMath.innerHTML =
+            `<div class="mlm-row"><span class="mlm-gold">🌙 Ay Modu · α = ${engine.moonAlphaDeg}°</span><span class="mlm-sky">Düz uçuş</span></div>` +
+            `<div class="mlm-row"><span>M${m.id + 1}: (${m.dispX.toFixed(2)}, ${m.dispY.toFixed(2)})</span><span>M' = M + v·(cosθ, sinθ)</span></div>`;
+        } else if (m) {
+          const fk = m.targetFlameIdx + 1;
+          const tr = m.mathTrace;
+          const fOld = tr ? tr.oldFit : m.fitness;
+          const fNew = tr ? tr.newFit : m.fitness;
+          mobileLatestMath.innerHTML =
+            `<div class="mlm-row"><span class="mlm-gold">İter ${engine.iter}/${engine.Tmax} · M${m.id + 1}→F${fk}</span><span class="mlm-sky">flame_no=${engine.flameNo} · r=${rFormatted}</span></div>` +
+            `<div class="mlm-row"><span>f: ${fOld.toFixed(2)} → ${fNew.toFixed(2)}</span><span class="mlm-mint">OF₁ = ${bestVal < 0.001 ? bestVal.toExponential(2) : bestVal.toFixed(3)}</span></div>`;
+        }
+      }
     }
   }
 
@@ -251,6 +316,50 @@
     mathPanel.resetStream(true);
     syncUI();
   });
+
+  // Mobil hızlı kontrol butonları
+  if (mBtnStart) mBtnStart.addEventListener("click", (ev) => { ev.currentTarget.blur(); btnStart.click(); });
+  if (mBtnPause) mBtnPause.addEventListener("click", (ev) => { ev.currentTarget.blur(); btnPause.click(); });
+  if (mBtnStep) mBtnStep.addEventListener("click", (ev) => { ev.currentTarget.blur(); btnStep.click(); });
+  if (mBtnReset) mBtnReset.addEventListener("click", (ev) => { ev.currentTarget.blur(); btnReset.click(); });
+
+  // Dokunmatik oyun D-Pad / Spiral / Turbo
+  document.querySelectorAll(".dpad-btn").forEach((btn) => {
+    const k = btn.dataset.key;
+    const press = (ev) => {
+      ev.preventDefault();
+      keys[k] = true;
+      btn.classList.add("pressed");
+    };
+    const release = () => {
+      keys[k] = false;
+      btn.classList.remove("pressed");
+    };
+    btn.addEventListener("pointerdown", press);
+    btn.addEventListener("pointerup", release);
+    btn.addEventListener("pointercancel", release);
+    btn.addEventListener("pointerleave", release);
+  });
+  if (tBtnSpiral) {
+    tBtnSpiral.addEventListener("pointerdown", (ev) => {
+      ev.preventDefault();
+      if (engine.mode === "game") engine.triggerPlayerSpiral();
+    });
+  }
+  if (tBtnTurbo) {
+    tBtnTurbo.addEventListener("pointerdown", (ev) => {
+      ev.preventDefault();
+      keys.shift = true;
+      tBtnTurbo.classList.add("pressed");
+    });
+    const relTurbo = () => {
+      keys.shift = false;
+      tBtnTurbo.classList.remove("pressed");
+    };
+    tBtnTurbo.addEventListener("pointerup", relTurbo);
+    tBtnTurbo.addEventListener("pointercancel", relTurbo);
+    tBtnTurbo.addEventListener("pointerleave", relTurbo);
+  }
 
   btnPlayAgain.addEventListener("click", (ev) => {
     ev.currentTarget.blur();
@@ -336,6 +445,8 @@
   const qMode = params.get("mode");
   const qBio = params.get("bio");
   const qSteps = Number(params.get("steps") || 0);
+  const qMtab = params.get("mtab");
+  if (qMtab) setMobileTab(qMtab);
   if (qMap && MFO.BENCHMARKS[qMap]) {
     selFunction.value = qMap;
     engine.setFunction(qMap);

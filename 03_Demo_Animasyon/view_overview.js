@@ -381,16 +381,25 @@
       ctx.lineTo(cw, legendH - 0.5);
       ctx.stroke();
 
-      const items = [
-        { key: "flame", label: "Aktif Alev", iconW: 14 },
-        { key: "best", label: "En İyi F₁", iconW: 18 },
-        { key: "moth", label: "Güve (Mᵢ)", iconW: 16 },
-        { key: "ext", label: "Sönen", iconW: 12 },
-        { key: "global", label: "Global Min", iconW: 14 },
-      ];
+      const isCompact = cw < 460;
+      const items = isCompact
+        ? [
+            { key: "flame", label: "Alev", iconW: 13 },
+            { key: "best", label: "F₁", iconW: 16 },
+            { key: "moth", label: "Güve", iconW: 14 },
+            { key: "ext", label: "Sönen", iconW: 11 },
+            { key: "global", label: "Min", iconW: 13 },
+          ]
+        : [
+            { key: "flame", label: "Aktif Alev", iconW: 14 },
+            { key: "best", label: "En İyi F₁", iconW: 18 },
+            { key: "moth", label: "Güve (Mᵢ)", iconW: 16 },
+            { key: "ext", label: "Sönen", iconW: 12 },
+            { key: "global", label: "Global Min", iconW: 14 },
+          ];
 
-      let fontSize = 10.5;
-      let gap = 16;
+      let fontSize = isCompact ? 10.5 : 10.5;
+      let gap = isCompact ? 11 : 16;
       const measureTotal = () => {
         ctx.font = `600 ${fontSize}px system-ui, sans-serif`;
         let sum = 0;
@@ -460,7 +469,10 @@
       const legendH = 30;
       this._drawLegendStrip(ctx, cw, legendH);
 
-      const padL = 38, padR = 16, padT = legendH + 10, padB = 26;
+      const padL = cw < 460 ? 28 : 38;
+      const padR = cw < 460 ? 10 : 16;
+      const padT = legendH + 8;
+      const padB = cw < 460 ? 22 : 26;
       const side = Math.max(80, Math.min(cw - padL - padR, ch - padT - padB));
       const ox = padL + (cw - padL - padR - side) * 0.5;
       const oy = padT + (ch - padT - padB - side) * 0.5;

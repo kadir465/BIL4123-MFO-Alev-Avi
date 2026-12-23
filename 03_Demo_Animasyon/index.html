@@ -24,6 +24,24 @@
     </div>
   </header>
 
+  <!-- Mobil Hızlı Oynatma & Özet Barı (yalnızca ≤ 960px görünür) -->
+  <div id="mobileQuickbar" class="mobile-quickbar" aria-label="Mobil Hızlı Kontroller">
+    <div class="mq-btns">
+      <button id="mBtnStart" class="btn btn-start mq-btn" type="button" aria-label="Başlat">▶</button>
+      <button id="mBtnPause" class="btn btn-pause mq-btn" type="button" aria-label="Durdur" disabled>⏸</button>
+      <button id="mBtnStep" class="btn mq-btn" type="button" aria-label="1 Adım">+1</button>
+      <button id="mBtnReset" class="btn mq-btn" type="button" aria-label="Sıfırla">↺</button>
+    </div>
+    <div id="mSummary" class="mq-summary">1/150 · 🔥30 · 0.00</div>
+  </div>
+
+  <!-- Mobil 3 Sekme Barı (yalnızca ≤ 960px görünür) -->
+  <nav id="mobileTabs" class="mobile-tabs" aria-label="Mobil Görünüm Sekmeleri">
+    <button class="mtab-btn active" type="button" data-mtab="map">🗺 Harita</button>
+    <button class="mtab-btn" type="button" data-mtab="math">∑ Matematik</button>
+    <button class="mtab-btn" type="button" data-mtab="controls">⚙ Ayarlar</button>
+  </nav>
+
   <!-- 3 Sütunlu Yeniden Boyutlandırılabilir Ana Gövde -->
   <div id="workspace" class="app-body">
     <aside class="sidebar" aria-label="Kontrol ve Metrikler">
@@ -114,7 +132,26 @@
 
     <!-- Orta Sahne: 2D Kuşbakışı Isı Haritası -->
     <main id="stage" class="stage" aria-label="2D Kuşbakışı Sürü Sahnesi">
-      <canvas id="canvasOverview" aria-label="2D Kuşbakışı Isı Haritası"></canvas>
+      <div class="stage-canvas-wrap">
+        <canvas id="canvasOverview" aria-label="2D Kuşbakışı Isı Haritası"></canvas>
+      </div>
+
+      <!-- Mobil: Harita altında en güncel adımın sade 2 satır özeti -->
+      <div id="mobileLatestMath" class="mobile-latest-math" aria-live="polite"></div>
+
+      <!-- Mobil: Yarış Oyunu Dokunmatik D-Pad + Spiral / Turbo -->
+      <div id="touchControls" class="touch-controls hidden" aria-label="Dokunmatik Oyun Kontrolleri">
+        <div class="dpad">
+          <button class="dpad-btn d-up" type="button" data-key="up" aria-label="Yukarı">▲</button>
+          <button class="dpad-btn d-left" type="button" data-key="left" aria-label="Sol">◀</button>
+          <button class="dpad-btn d-right" type="button" data-key="right" aria-label="Sağ">▶</button>
+          <button class="dpad-btn d-down" type="button" data-key="down" aria-label="Aşağı">▼</button>
+        </div>
+        <div class="action-pad">
+          <button id="tBtnSpiral" class="touch-action spiral" type="button">🔥 SPİRAL</button>
+          <button id="tBtnTurbo" class="touch-action turbo" type="button">⚡ TURBO</button>
+        </div>
+      </div>
 
       <!-- Oyun Sonu Overlay -->
       <div id="resultOverlay" class="result-overlay hidden" role="dialog" aria-modal="true">
